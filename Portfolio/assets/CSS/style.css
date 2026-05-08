@@ -1,0 +1,1327 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Ubuntu+Sans:ital,wght@0,100..800;1,100..800&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
+
+
+:root {
+	--bg-1: #292f36;
+	--bg-2: #1a1e23;
+	--brand-1: #12f7d6;
+	--brand-2: #98faec;
+	--grey: #43454d;
+	--white: #fff;
+	--html: #e54f26;
+	--css: #0c73b8;
+	--js: #e7a020;
+	--react: #28a9e0;
+	--white: #fff;
+	--black: #000;
+    --font-family: "Ubuntu", sans-serif;
+    --second-family: "IBM Plex Mono", sans-serif;
+    --third-family: "IBM Plex Sans", sans-serif;
+    --fourth-family: "Ubuntu Sans", sans-serif;
+}
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+ul,ol{
+    list-style: none;
+}
+a{
+    text-decoration: none;
+    color: inherit;
+}
+
+.row{
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.container{
+    max-width: 90%;
+    margin: auto;
+}
+
+body{
+    font-family: var(--font-family);
+    background-color: white;
+}
+
+
+/* ==========================
+  NAVBAR
+  ========================= */
+
+  .custom-navbar{
+    background-color: var(--bg-2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 0.85rem;
+  }
+
+  .brand-logo {
+    font-family: var(--second-family);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--white) !important;
+  }
+
+.brand-bracket {
+    color: var(--brand-1);
+}
+
+.custom-navbar .nav-link {
+    color: #94a3b8;
+    font-weight: 500;
+    font-size: 0.92rem;
+    transition: color 0.2s;
+}
+.custom-navbar .nav-link:hover,
+.custom-navbar .nav-link.nav-active {
+    color: var(--brand-1);
+}
+
+.nav-search-wrap {
+    position: relative;
+    align-items: center;
+}
+.nav-search-input {
+    background: var(--bg-1);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 0.35rem 2rem 0.35rem 1rem;
+    color: var(--white);
+    font-size: 0.85rem;
+    width: 190px;
+    outline: none;
+}
+.nav-search-input::placeholder { color: #555; }
+.nav-search-wrap iconify-icon {
+    position: absolute;
+    right: 10px;
+    color: #555;
+    font-size: 1rem;
+}
+
+.nav-social-link {
+    color: #94a3b8;
+    font-size: 0.82rem;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.2s;
+}
+.nav-social-link:hover { color: var(--brand-1); }
+.nav-social-link iconify-icon { font-size: 1rem; }
+
+/* =====================
+   HERO SECTION
+===================== */
+.hero-section {
+    background-color: var(--bg-2);
+    min-height: calc(100vh - 66px);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 4rem 0;
+}
+
+.hero-bg-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(80px, 16vw, 180px);
+    font-weight: 800;
+    color: rgba(255,255,255,0.025);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    letter-spacing: -3px;
+}
+
+
+/* Profile Card */
+.profile-card {
+    background: var(--bg-1);
+    border: 1.5px solid rgba(18, 247, 214, 0.2);
+    border-radius: 20px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    position: relative;
+    animation: fadeUp 0.6s ease both;
+}
+
+.profile-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 2.5px solid var(--brand-1);
+    padding: 3px;
+    margin: 0 auto 1rem;
+    overflow: hidden;
+    background: var(--bg-2);
+}
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile-name {
+    color: var(--white);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+}
+.profile-role {
+    color: #94a3b8;
+    font-size: 0.78rem;
+    margin-bottom: 1.2rem;
+}
+
+.profile-info-list {
+    text-align: left;
+    margin-bottom: 1.2rem;
+}
+.profile-info-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    color: #94a3b8;
+    margin-bottom: 0.5rem;
+    font-family: var(--second-family);
+}
+.profile-info-list iconify-icon {
+    color: var(--brand-1);
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+.profile-info-list a { color: var(--brand-1); }
+
+.profile-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 1.4rem;
+}
+.tag {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-family: var(--second-family);
+    letter-spacing: 0.5px;
+}
+.tag-html { background: rgba(229,79,38,0.15); color: var(--html); border: 1px solid rgba(229,79,38,0.3); }
+.tag-css  { background: rgba(12,115,184,0.15); color: var(--css);  border: 1px solid rgba(12,115,184,0.3); }
+.tag-js   { background: rgba(231,160,32,0.15); color: var(--js);   border: 1px solid rgba(231,160,32,0.3); }
+.tag-react{ background: rgba(40,169,224,0.15); color: var(--react);border: 1px solid rgba(40,169,224,0.3); }
+
+/* Extra skill tags — প্রতিটার নিজস্ব brand color */
+.tag-bootstrap {
+    background: rgba(121, 82, 179, 0.15);
+    color: #7952b3;
+    border: 1px solid rgba(121, 82, 179, 0.3);
+}
+.tag-figma {
+    background: rgba(242, 78, 30, 0.15);
+    color: #f24e1e;
+    border: 1px solid rgba(242, 78, 30, 0.3);
+}
+.tag-jquery {
+    background: rgba(7, 105, 173, 0.15);
+    color: #0769ad;
+    border: 1px solid rgba(7, 105, 173, 0.3);
+}
+.tag-php {
+    background: rgba(119, 123, 180, 0.15);
+    color: #777bb4;
+    border: 1px solid rgba(119, 123, 180, 0.3);
+}
+.tag-laravel {
+    background: rgba(255, 45, 32, 0.15);
+    color: #ff2d20;
+    border: 1px solid rgba(255, 45, 32, 0.3);
+}
+.tag-mysql {
+    background: rgba(0, 117, 143, 0.15);
+    color: #00758f;
+    border: 1px solid rgba(0, 117, 143, 0.3);
+}
+.tag-dynamic {
+    background: rgba(18, 247, 214, 0.1);
+    color: var(--brand-1);
+    border: 1px solid rgba(18, 247, 214, 0.25);
+}
+
+
+.btn-download-cv {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    background: transparent;
+    border: 1.5px solid rgba(255,255,255,0.2);
+    color: var(--white);
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.6rem 1rem;
+    border-radius: 10px;
+    transition: all 0.25s;
+}
+.btn-download-cv:hover {
+    border-color: var(--brand-1);
+    color: var(--brand-1);
+}
+
+/* Hero Text */
+.hero-text {
+    padding: 0 1rem;
+    animation: fadeUp 0.6s 0.15s ease both;
+}
+
+.code-tag {
+    display: block;
+    font-family: var(--second-family);
+    font-size: 0.75rem;
+    color: rgba(18, 247, 214, 0.45);
+    margin-bottom: 0.2rem;
+}
+.mt-3 { margin-top: 1rem; }
+
+.hero-heading {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 0.3rem;
+}
+.text-brand { color: var(--brand-1); }
+
+.hero-desc {
+    font-family: var(--second-family);
+    font-size: 0.82rem;
+    color: #94a3b8;
+    line-height: 1.8;
+    margin-bottom: 0.3rem;
+}
+
+.btn-lets-talk {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 1.5rem;
+    color: var(--brand-1);
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: var(--second-family);
+    transition: gap 0.2s;
+}
+.btn-lets-talk:hover {
+    gap: 14px;
+    color: var(--white);
+}
+.btn-lets-talk iconify-icon { font-size: 1.1rem; }
+
+/* Stats */
+.hero-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    animation: fadeUp 0.6s 0.3s ease both;
+}
+
+.stat-card {
+    background: var(--bg-1);
+    border-radius: 14px;
+    padding: 1.1rem 1.3rem;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: transform 0.2s;
+    cursor: default;
+}
+.stat-card:hover { transform: translateX(-5px); }
+
+.stat-num {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--brand-1);
+    line-height: 1;
+    min-width: 32px;
+}
+.stat-label {
+    font-size: 0.78rem;
+    color: #94a3b8;
+    line-height: 1.5;
+}
+
+/* Animation */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =====================================================
+   ABOUT SECTION
+===================================================== */
+
+.about-section {
+    background-color: var(--bg-2);
+    /*
+      Hero section এর same background।
+      দুটো section seamlessly মিশে যাবে।
+    */
+    padding: 5rem 0;
+    position: relative;
+}
+
+/* Scroll Indicator — hero থেকে about এ আসার visual */
+.scroll-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 3rem;
+    /*
+      flex-direction: column → circle আর line উপর-নিচে থাকবে।
+    */
+}
+
+.scroll-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--brand-1);
+    background: transparent;
+    /*
+      Figma design এ ছিল hollow circle।
+      border আছে, background নেই তাই hollow দেখায়।
+    */
+}
+
+.scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(
+        to bottom,
+        var(--brand-1),
+        transparent
+    );
+    /*
+      linear-gradient → উপরে cyan, নিচে fade out।
+      dashed effect এর বদলে gradient দিলে cleaner দেখায়।
+      Dashed করতে চাইলে:
+      border-left: 1px dashed var(--brand-1); দাও।
+    */
+}
+
+/* Section Title Badge */
+.section-title-wrap {
+    display: flex;
+    justify-content: flex-start;
+    /*
+      flex-start → left aligned।
+      Figma design এ "About Me" বাম দিকে ছিল।
+    */
+    margin-bottom: 2.5rem;
+}
+
+.section-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--white);
+    border: 1.5px solid var(--brand-1);
+    /*
+      Figma design এ "About Me" এর চারদিকে cyan border ছিল।
+      এটাই সেই badge/pill effect।
+    */
+    padding: 0.4rem 1.2rem;
+    border-radius: 8px;
+    display: inline-block;
+    /*
+      inline-block → text এর width অনুযায়ী size নেবে।
+      block হলে full width নিত।
+    */
+}
+
+/* About Text Card */
+.about-card {
+    background: var(--bg-1);
+    /*
+      --bg-1 (#292f36) → hero section এর profile card এর মতো।
+      Section এ একটু lighter dark background।
+    */
+    border-radius: 16px;
+    padding: 2rem;
+    margin-right: 1.5rem;
+    /*
+      margin-right → card আর image এর মধ্যে gap।
+      শুধু desktop এ দরকার, responsive.css এ remove করব।
+    */
+}
+
+.about-hello {
+    color: var(--brand-1);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    font-family: var(--second-family);
+    /*
+      "Hello!" টা cyan আর monospace font।
+      Figma design এ ঠিক এভাবেই ছিল।
+    */
+}
+
+.about-text {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    line-height: 1.9;
+    margin-bottom: 0.9rem;
+    font-family: var(--second-family);
+    /*
+      font-family: second-family → IBM Plex Mono।
+      Figma তে text গুলো monospace font এ ছিল,
+      code editor এর মতো feel দেয়।
+      line-height: 1.9 → একটু বেশি spacing, readable হয়।
+    */
+}
+
+.about-text:last-of-type {
+    margin-bottom: 0;
+    /*
+      last-of-type → শেষ paragraph এর নিচে extra margin দরকার নেই।
+      এতে card এর bottom padding এর সাথে double spacing হয় না।
+    */
+}
+
+/* Technology highlights — inline color */
+.highlight-html { color: var(--html); font-weight: 600; }
+.highlight-css  { color: var(--css);  font-weight: 600; }
+.highlight-js   { color: var(--js);   font-weight: 600; }
+.highlight-react{ color: var(--react);font-weight: 600; }
+/*
+  এগুলো <span> এর জন্য।
+  Figma design এ HTML, CSS, JS, REACT শব্দগুলো
+  নিজ নিজ color এ ছিল।
+  তোমার :root এর variables সরাসরি use করা হচ্ছে।
+*/
+
+/* Inline links */
+.about-link {
+    color: var(--brand-1);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    /*
+      text-underline-offset → underline টা text থেকে একটু নিচে।
+                               default এ text এর সাথে লেগে থাকে,
+                               offset দিলে cleaner দেখায়।
+    */
+    transition: color 0.2s;
+}
+.about-link:hover {
+    color: var(--brand-2);
+    /*
+      --brand-2 (#98faec) → brand-1 এর lighter version।
+      Hover এ একটু lighter হয়।
+    */
+}
+
+/* About Image */
+.about-img-wrap {
+    border-radius: 16px;
+    overflow: hidden;
+    /*
+      overflow: hidden → image যেন border-radius ভেঙে বাইরে না যায়।
+      Border-radius শুধু wrapper এ দিলে কাজ হয় না,
+      overflow: hidden না থাকলে image corner গুলো square দেখায়।
+    */
+    border: 1.5px solid rgba(18, 247, 214, 0.15);
+    /*
+      Subtle cyan border — profile card এর মতোই।
+    */
+    animation: fadeUp 0.6s 0.2s ease both;
+}
+
+.about-img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    /*
+      width: 100% → wrapper এর পুরো width নেবে।
+      height: 380px → fixed height।
+      object-fit: cover → image stretch না হয়ে
+                          এই box টা fill করবে।
+      Figma তে image টা rectangular ছিল।
+    */
+    display: block;
+    /*
+      display: block → img default এ inline।
+                        inline হলে নিচে একটু extra space হয়।
+                        block দিলে সেটা সরে যায়।
+    */
+    transition: transform 0.4s ease;
+}
+
+.about-img-wrap:hover .about-img {
+    transform: scale(1.03);
+    /*
+      hover এ image একটু zoom হবে।
+      overflow: hidden থাকায় বাইরে যাবে না।
+      Subtle interactive effect।
+    */
+}
+
+/* =====================================================
+   SKILLS SECTION
+===================================================== */
+
+.skills-section {
+    background-color: var(--bg-2);
+    padding: 5rem 0 6rem;
+    position: relative;
+}
+
+/* ── Section Header (icon + title + subtitle) ── */
+.skills-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
+
+.skills-icon-wrap {
+    color: var(--brand-1);
+    margin-bottom: 0.8rem;
+}
+
+.skills-icon-wrap iconify-icon {
+    filter: drop-shadow(0 0 12px rgba(18, 247, 214, 0.4));
+}
+
+.skills-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--brand-1);
+    margin-bottom: 0.6rem;
+}
+
+.skills-underline {
+    width: 60px;
+    height: 2px;
+    background: var(--brand-1);
+    margin: 0 auto 1rem;
+    border-radius: 2px;
+}
+
+.skills-subtitle {
+    font-family: var(--second-family);
+    font-size: 0.85rem;
+    color: #94a3b8;
+    font-style: italic;
+}
+
+/*  ── Service Cards (Web Dev + App Dev) ── */ 
+.skills-cards-row {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+    flex-wrap: wrap;
+}
+
+.skill-service-card {
+    background: var(--brand-1);
+    border-radius: 12px;
+    padding: 2rem 2.5rem;
+    text-align: center;
+    min-width: 220px;
+    max-width: 280px;
+    flex: 1;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.skill-service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(18, 247, 214, 0.25);
+}
+
+.skill-service-card iconify-icon {
+    color: var(--bg-2);
+    margin-bottom: 0.8rem;
+    display: block;
+}
+
+.skill-service-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--bg-2);
+    margin-bottom: 0.4rem;
+}
+
+.skill-service-card p {
+    font-size: 0.75rem;
+    color: var(--bg-2);
+    font-family: var(--second-family);
+    opacity: 0.8;
+}
+
+/* ── Technology Icons Grid ── */
+.skills-tech-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2.5rem 3rem;
+}
+
+.tech-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.tech-icon-wrap {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: default;
+}
+
+.tech-icon-wrap:hover {
+    transform: translateY(-5px) scale(1.08);
+}
+
+.tech-icon-wrap iconify-icon {
+    color: var(--white);
+}
+
+.tech-html    { background-color: var(--html); }
+.tech-css     { background-color: var(--css); }
+.tech-js      { background-color: var(--js); }
+.tech-react   { background-color: var(--react); }
+.tech-bootstrap { background-color: #7952b3; }
+
+.tech-figma   { background-color: #f24e1e; }
+.tech-jquery  { background-color: #0769ad; }
+.tech-php     { background-color: #777bb4; }
+.tech-laravel { background-color: #ff2d20; }
+
+
+/* Technology Names */
+.tech-name {
+    font-size: 0.82rem;
+    font-weight: 600;
+    font-family: var(--second-family);
+}
+
+/* প্রতিটা name তার technology এর color এ */
+.tech-name-html    { color: var(--html); }
+.tech-name-css     { color: var(--css); }
+.tech-name-js      { color: var(--js); }
+.tech-name-react   { color: var(--react); }
+.tech-name-bootstrap { color: #7952b3; }
+.tech-name-figma   { color: #f24e1e; }
+.tech-name-jquery  { color: #0769ad; }
+.tech-name-php     { color: #777bb4; }
+.tech-name-laravel { color: #ff2d20; }
+
+/* =====================================================
+   WORKS SECTION
+===================================================== */
+
+.works-section {
+    background-color: var(--bg-2);
+    padding: 5rem 0 6rem;
+    position: relative;
+}
+
+/* Section Header */
+.works-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
+
+.works-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--brand-1);
+    margin-bottom: 0.6rem;
+}
+
+.works-underline {
+    width: 60px;
+    height: 2px;
+    background: var(--brand-1);
+    margin: 0 auto 1rem;
+    border-radius: 2px;
+}
+
+.works-subtitle {
+    font-family: var(--second-family);
+    font-size: 0.85rem;
+    color: #94a3b8;
+    font-style: italic;
+}
+
+/* ── Slider Wrapper ── */
+.works-slider-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Arrow Buttons */
+.works-arrow {
+    background: var(--bg-1);
+    border: 1.5px solid rgba(18, 247, 214, 0.2);
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--brand-1);
+    cursor: pointer;
+    transition: all 0.25s;
+    flex-shrink: 0;
+    z-index: 2;
+}
+
+.works-arrow:hover {
+    background: var(--brand-1);
+    color: var(--bg-2);
+    border-color: var(--brand-1);
+}
+
+/* Slider Container */
+.works-slider {
+    overflow: hidden;
+    flex: 1;
+}
+
+/* All slides একটা row এ থাকবে */
+.works-slides-track {
+    display: flex;
+    transition: transform 0.5s ease;
+}
+
+.works-slide {
+    min-width: 100%;
+    padding: 1rem 0;
+}
+
+.works-slide-inner {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 2rem;
+}
+
+/* ── Monitor Mockup ── */
+.works-monitor {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Screen (বড় rectangle অংশ) */
+.monitor-screen {
+    border-radius: 8px 8px 0 0;
+    overflow: hidden;
+    border: 3px solid #3a4048;
+    background: #111;
+}
+
+.works-monitor-dark .monitor-screen {
+    width: 260px;
+    height: 180px;
+}
+
+.works-monitor-light .monitor-screen {
+    width: 300px;
+    height: 200px;
+}
+
+.monitor-screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Stand (screen এর নিচে পাতলা অংশ) */
+.monitor-stand {
+    width: 40px;
+    height: 20px;
+    background: #3a4048;
+}
+
+/* Base (সবচেয়ে নিচে wide অংশ) */
+.monitor-base {
+    width: 100px;
+    height: 8px;
+    background: #3a4048;
+    border-radius: 4px;
+}
+
+/* "View Website" link — right monitor এর উপরে */
+.works-view-link {
+    position: absolute;
+    top: -2.5rem;
+    right: 0;
+    color: var(--white);
+    font-family: var(--second-family);
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    border-bottom: 1px solid var(--white);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.works-view-link:hover {
+    color: var(--brand-1);
+    border-color: var(--brand-1);
+}
+
+/* ── Dot Indicators ── */
+.works-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 2.5rem;
+}
+
+.works-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #3a4048;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.works-dot.active {
+    background: var(--brand-1);
+    transform: scale(1.3);
+}
+
+/* =====================================================
+   BLOGS SECTION
+===================================================== */
+
+.blogs-section {
+    background-color: var(--bg-2);
+    padding: 5rem 0 6rem;
+    position: relative;
+}
+
+/* Section Header */
+.blogs-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.blogs-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--brand-1);
+    margin-bottom: 0.6rem;
+}
+
+.blogs-underline {
+    width: 60px;
+    height: 2px;
+    background: var(--brand-1);
+    margin: 0 auto 1rem;
+    border-radius: 2px;
+}
+
+.blogs-subtitle {
+    font-family: var(--second-family);
+    font-size: 0.85rem;
+    color: #94a3b8;
+    font-style: italic;
+}
+
+/* Horizontal Divider Line */
+.blogs-divider {
+    width: 100%;
+    height: 1px;
+    background: rgba(255,255,255,0.08);
+    margin: 1.5rem 0;
+}
+
+/* Blog Card */
+.blog-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+    padding: 1rem 0;
+}
+
+/* Blog Thumbnail */
+.blog-thumb {
+    flex-shrink: 0;
+    width: 160px;
+    height: 110px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(18, 247, 214, 0.15);
+}
+
+.blog-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s;
+}
+
+.blog-thumb:hover img {
+    transform: scale(1.05);
+}
+
+/* Blog Content */
+.blog-content {
+    flex: 1;
+}
+
+.blog-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--brand-1);
+    margin-bottom: 0.6rem;
+    line-height: 1.5;
+}
+
+.blog-excerpt {
+    font-family: var(--second-family);
+    font-size: 0.78rem;
+    color: #94a3b8;
+    line-height: 1.7;
+    margin-bottom: 0.6rem;
+}
+
+.blog-read-more {
+    font-family: var(--second-family);
+    font-size: 0.78rem;
+    color: var(--brand-1);
+    display: inline-block;
+    margin-bottom: 1rem;
+    transition: gap 0.2s, color 0.2s;
+}
+
+.blog-read-more:hover {
+    color: var(--white);
+}
+
+/* Blog Meta (tag + author + date + read time) */
+.blog-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.blog-tag {
+    background: rgba(18, 247, 214, 0.1);
+    border: 1px solid rgba(18, 247, 214, 0.25);
+    color: var(--brand-1);
+    font-family: var(--second-family);
+    font-size: 0.7rem;
+    padding: 3px 10px;
+    border-radius: 4px;
+}
+
+.blog-meta-item {
+    font-family: var(--second-family);
+    font-size: 0.72rem;
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.blog-meta-label {
+    color: #555;
+}
+
+/* Bottom Action Buttons */
+.blogs-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.btn-view-more {
+    background: var(--brand-1);
+    color: var(--bg-2);
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.65rem 1.8rem;
+    border-radius: 8px;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.btn-view-more:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+.btn-subscribe {
+    background: transparent;
+    color: var(--brand-1);
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.65rem 1.8rem;
+    border-radius: 8px;
+    border: 1.5px solid var(--brand-1);
+    transition: all 0.2s;
+}
+
+.btn-subscribe:hover {
+    background: var(--brand-1);
+    color: var(--bg-2);
+}
+
+
+/* =====================================================
+   CONTACT SECTION
+===================================================== */
+
+.contact-section {
+    background-color: var(--bg-2);
+    padding: 5rem 0 6rem;
+    position: relative;
+}
+
+/* Section Header */
+.contact-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.contact-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--brand-1);
+    margin-bottom: 0.6rem;
+}
+
+.contact-underline {
+    width: 60px;
+    height: 2px;
+    background: var(--brand-1);
+    margin: 0 auto 1rem;
+    border-radius: 2px;
+}
+
+.contact-subtitle {
+    font-family: var(--second-family);
+    font-size: 0.85rem;
+    color: #94a3b8;
+    font-style: italic;
+}
+
+/* Big CTA Button */
+.contact-cta-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 3rem;
+}
+
+.btn-contact-cta {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--white);
+    border: 2px solid var(--brand-1);
+    padding: 1rem 3rem;
+    border-radius: 10px;
+    transition: all 0.25s;
+    font-family: var(--second-family);
+    letter-spacing: 0.5px;
+}
+
+.btn-contact-cta:hover {
+    background: var(--brand-1);
+    color: var(--bg-2);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(18, 247, 214, 0.2);
+}
+
+/* Contact Form */
+.contact-form-wrap {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.contact-form-row {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.contact-field {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.contact-label {
+    font-family: var(--second-family);
+    font-size: 0.78rem;
+    color: #94a3b8;
+}
+
+.required {
+    color: var(--brand-1);
+}
+
+.contact-input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    color: var(--white);
+    font-family: var(--second-family);
+    font-size: 0.85rem;
+    padding: 0.6rem 0;
+    outline: none;
+    width: 100%;
+    transition: border-color 0.2s;
+}
+
+.contact-input::placeholder {
+    color: #3a4048;
+}
+
+.contact-input:focus {
+    border-bottom-color: var(--brand-1);
+}
+
+.contact-input-message {
+    /* Message field আলাদা class আছে 
+       ভবিষ্যতে আলাদা style দিতে চাইলে এখানে দেবে */
+}
+
+/* Send Button */
+.contact-submit-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.5rem;
+}
+
+.btn-send-message {
+    background: var(--brand-1);
+    color: var(--bg-2);
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.75rem 2.5rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-family);
+    transition: all 0.25s;
+}
+
+.btn-send-message:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(18, 247, 214, 0.25);
+}
+
+.btn-send-message iconify-icon {
+    transition: transform 0.2s;
+}
+
+.btn-send-message:hover iconify-icon {
+    transform: translateX(4px);
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.site-footer {
+    background-color: var(--bg-1);
+    padding: 1.2rem 0;
+    border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.footer-copy {
+    font-family: var(--second-family);
+    font-size: 0.78rem;
+    color: #555;
+}
+
+.footer-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.footer-link {
+    font-family: var(--second-family);
+    font-size: 0.78rem;
+    color: #555;
+    transition: color 0.2s;
+}
+
+.footer-link:hover {
+    color: var(--brand-1);
+}
+
+.footer-socials {
+    display: flex;
+    gap: 0.8rem;
+}
+
+.footer-social-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--bg-2);
+    border: 1px solid rgba(18, 247, 214, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--brand-2);
+    transition: all 0.2s;
+    /*
+      Figma design এ footer social icons গুলো
+      circle এর ভেতরে ছিল।
+    */
+}
+
+.footer-social-icon:hover {
+    background: var(--brand-1);
+    color: var(--bg-2);
+    border-color: var(--brand-1);
+}

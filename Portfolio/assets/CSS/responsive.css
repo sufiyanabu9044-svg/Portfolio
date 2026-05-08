@@ -1,0 +1,319 @@
+/* =====================
+   HERO RESPONSIVE
+===================== */
+
+/* Tablet */
+@media (max-width: 991px) {
+    .hero-section {
+        padding: 2.5rem 0;
+        min-height: auto;
+    }
+    .profile-card {
+        max-width: 320px;
+        margin: 0 auto 2rem;
+    }
+    .hero-text {
+        padding: 0;
+        margin-bottom: 2rem;
+    }
+    .hero-stats {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    .stat-card {
+        flex: 1 1 140px;
+    }
+    .nav-socials { display: none !important; }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    .hero-heading {
+        font-size: 1.8rem;
+    }
+    .hero-bg-text {
+        font-size: 70px;
+    }
+    .profile-card {
+        max-width: 100%;
+    }
+    .hero-stats {
+        flex-direction: row;
+    }
+    .stat-card {
+        flex: 1 1 120px;
+        padding: 0.9rem 1rem;
+    }
+    .stat-num { font-size: 1.6rem; }
+}
+
+@media (max-width: 480px) {
+    .stat-card { flex: 1 1 100%; }
+}
+
+/* =====================================================
+   ABOUT SECTION RESPONSIVE
+===================================================== */
+
+/* Tablet */
+@media (max-width: 991px) {
+
+    .about-card {
+        margin-right: 0;
+        margin-bottom: 2rem;
+    }
+
+    .about-img {
+        height: 300px;
+        }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+
+    .about-section {
+        padding: 3rem 0;
+    }
+
+    .section-title {
+        font-size: 1.3rem;
+    }
+
+    .about-img {
+        height: 240px;
+    }
+
+    .scroll-line {
+        height: 40px;
+        }
+}
+
+/* =====================================================
+   SKILLS SECTION RESPONSIVE
+===================================================== */
+
+/* Tablet: 991px এর নিচে */
+@media (max-width: 991px) {
+
+    .skills-section {
+        padding: 3.5rem 0 4rem;
+    }
+
+    .skill-service-card {
+        min-width: 180px;
+        padding: 1.5rem;
+        }
+
+    .skills-tech-grid {
+        gap: 2rem 2rem;
+        /*
+          Tablet এ icons এর মধ্যে gap একটু কমাই।
+        */
+    }
+
+    .tech-icon-wrap {
+        width: 70px;
+        height: 70px;
+        /*
+          Tablet এ icon circle একটু ছোট।
+        */
+    }
+}
+
+/* Mobile: 767px এর নিচে */
+@media (max-width: 767px) {
+
+    .skills-title {
+        font-size: 1.8rem;
+    }
+
+    .skills-cards-row {
+        flex-direction: column;
+        align-items: center;
+        /*
+          Mobile তে service cards stack হবে।
+          পাশাপাশি রাখলে ছোট হয়ে যাবে।
+        */
+    }
+
+    .skill-service-card {
+        width: 100%;
+        max-width: 320px;
+        /*
+          Full width কিন্তু max 320px।
+          তাহলে খুব বড়ও না, খুব ছোটও না।
+        */
+    }
+
+    .skills-tech-grid {
+        gap: 1.5rem 1.8rem;
+    }
+
+    .tech-icon-wrap {
+        width: 62px;
+        height: 62px;
+    }
+
+    .tech-name {
+        font-size: 0.75rem;
+    }
+}
+
+/* Small Mobile: 480px এর নিচে */
+@media (max-width: 480px) {
+
+    .skills-tech-grid {
+        gap: 1.2rem 1.5rem;
+    }
+
+    .tech-icon-wrap {
+        width: 55px;
+        height: 55px;
+    }
+
+    .tech-icon-wrap iconify-icon {
+        width: 28px !important;
+        height: 28px !important;
+    }
+}
+
+/* =====================================================
+   WORKS SECTION RESPONSIVE
+===================================================== */
+
+@media (max-width: 991px) {
+
+    .works-monitor-dark .monitor-screen {
+        width: 200px;
+        height: 140px;
+    }
+
+    .works-monitor-light .monitor-screen {
+        width: 230px;
+        height: 160px;
+    }
+}
+
+@media (max-width: 767px) {
+
+    .works-section {
+        padding: 3rem 0 4rem;
+    }
+
+    .works-slide-inner {
+        flex-direction: column;
+        align-items: center;
+        gap: 3rem;
+    }
+
+    .works-monitor-dark .monitor-screen {
+        width: 240px;
+        height: 160px;
+    }
+
+    .works-monitor-light .monitor-screen {
+        width: 240px;
+        height: 160px;
+    }
+
+    .works-arrow {
+        width: 38px;
+        height: 38px;
+    }
+
+    .works-view-link {
+        top: -2rem;
+        font-size: 0.78rem;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .works-monitor-dark .monitor-screen,
+    .works-monitor-light .monitor-screen {
+        width: 200px;
+        height: 135px;
+    }
+}
+
+/* =====================================================
+   BLOGS SECTION RESPONSIVE
+===================================================== */
+
+@media (max-width: 767px) {
+
+    .blogs-section {
+        padding: 3rem 0 4rem;
+    }
+
+    .blog-card {
+        flex-direction: column;
+    }
+
+    .blog-thumb {
+        width: 100%;
+        height: 180px;
+    }
+
+    .blogs-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn-view-more,
+    .btn-subscribe {
+        width: 100%;
+        max-width: 280px;
+        text-align: center;
+    }
+}
+
+/* =====================================================
+   CONTACT SECTION RESPONSIVE
+===================================================== */
+
+@media (max-width: 767px) {
+
+    .contact-section {
+        padding: 3rem 0 4rem;
+    }
+
+    .btn-contact-cta {
+        font-size: 1rem;
+        padding: 0.8rem 1.8rem;
+        text-align: center;
+    }
+
+    .contact-form-row {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .btn-contact-cta {
+        font-size: 0.9rem;
+        padding: 0.7rem 1.2rem;
+    }
+}
+
+/* =====================================================
+   FOOTER RESPONSIVE
+===================================================== */
+
+@media (max-width: 767px) {
+
+    .footer-inner {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        
+    }
+
+    .footer-links {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+    }
+}
